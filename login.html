@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login SmartCoop</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+  <div class="floating-icons">
+    <i class="fa-solid fa-temperature-half float-icon"></i>
+    <i class="fa-solid fa-droplet float-icon"></i>
+    <i class="fa-solid fa-wind float-icon"></i>
+    <i class="fa-solid fa-wheat-awn float-icon"></i>
+    <i class="fa-solid fa-egg float-icon"></i>
+    <i class="fa-solid fa-microchip float-icon"></i>
+    <i class="fa-solid fa-chart-line float-icon"></i>
+    <i class="fa-solid fa-gear float-icon"></i>
+    <i class="fa-solid fa-fan float-icon"></i>
+    <i class="fa-solid fa-seedling float-icon"></i>
+    <i class="fa-solid fa-cloud-sun float-icon"></i>
+    <i class="fa-solid fa-database float-icon"></i>
+  </div>
+
+  <div class="login-container">
+
+    <div class="left-side">
+
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-border-all"></i>
+        </div>
+
+        <div>
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1>Selamat Datang Kembali</h1>
+
+        <p>
+          Masuk ke dashboard SmartCoop untuk memantau kondisi kandang ayam,
+          sensor, aktuator, dan sistem otomatis secara real-time.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>🐣 Smart Poultry System</h3>
+
+        <p>
+          Monitoring suhu, kelembapan, pakan, dan kontrol kandang ayam
+          menjadi lebih mudah dalam satu dashboard modern.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="right-side">
+
+      <button class="theme-toggle" id="themeToggle">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <div class="form-header">
+        <h2>Masuk Akun</h2>
+        <p>Silakan login untuk masuk ke dashboard SmartCoop.</p>
+      </div>
+
+      <form action="index.html">
+
+        <div class="input-group">
+          <label>Email / Username</label>
+
+          <div class="input-box">
+            <span class="input-icon">
+              <i class="fa-regular fa-user"></i>
+            </span>
+
+            <input 
+              type="text"
+              placeholder="Masukkan email atau username"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+
+          <div class="input-box">
+            <span class="input-icon">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+
+            <input 
+              type="password"
+              placeholder="Masukkan password"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox">
+            Ingat Saya
+          </label>
+
+          <a href="reset_password.html" class="forgot-password">
+            Lupa Password?
+          </a>
+        </div>
+
+        <button type="submit" class="login-btn">
+          Login Sekarang
+        </button>
+
+      </form>
+
+      <div class="bottom-text">
+        Belum punya akun?
+        <a href="register.html">Daftar Sekarang</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

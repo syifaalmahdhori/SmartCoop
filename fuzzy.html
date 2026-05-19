@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Fuzzy Sugeno Anak Ayam - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html" class="active"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card clock-card">
+      <i data-lucide="clock" class="icon-sm"></i>
+      <span id="tanggalSekarang">-</span><br />
+      <span id="jamSekarang">-</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Buka menu">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>Fuzzy Sugeno Anak Ayam</h1>
+          <p>Pengaturan pakan otomatis khusus fase DOC umur 1–14 hari.</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="admin-dropdown">
+          <button class="admin-card" onclick="toggleAdminMenu()">
+            <div class="admin-avatar">
+              <i data-lucide="user" class="icon"></i>
+            </div>
+
+            <div>
+              <div class="admin-name">Admin</div>
+              <div class="admin-role">Pengelola</div>
+            </div>
+
+            <i data-lucide="chevron-down" class="icon-sm"></i>
+          </button>
+
+          <div class="admin-menu" id="adminMenu">
+            <a href="profil.html" class="admin-menu-item">
+              <i data-lucide="user-circle" class="icon-sm"></i>
+              Profil Saya
+            </a>
+
+            <a href="pengaturan.html" class="admin-menu-item">
+              <i data-lucide="settings" class="icon-sm"></i>
+              Pengaturan
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <a href="login.html" class="admin-menu-item logout-item">
+              <i data-lucide="log-out" class="icon-sm"></i>
+              Logout
+            </a>
+          </div>
+        </div>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">4</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>4 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="triangle-alert" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Suhu DOC Tidak Ideal</h5>
+                  <p>Suhu kandang perlu disesuaikan untuk anak ayam.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wheat" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan starter tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="glass-water" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Minum Rendah</h5>
+                  <p>Air minum anak ayam tersisa 25%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wifi" class="icon"></i>
+                </div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <section class="fuzzy-layout">
+      <div class="card">
+        <div class="section-title">
+          <span class="title-icon">
+            <i data-lucide="activity" class="icon"></i>
+          </span>
+          <h3>Output Saat Ini</h3>
+        </div>
+
+        <div class="card-sub">Berdasarkan input real-time khusus anak ayam</div>
+
+        <div class="output-list">
+          <div class="output-box">
+            <small>Umur Anak Ayam</small>
+            <strong>8 Hari</strong>
+          </div>
+
+          <div class="output-box">
+            <small>Suhu Input</small>
+            <strong>31.5 °C</strong>
+          </div>
+
+          <div class="output-box">
+            <small>Kelembapan Input</small>
+            <strong>70 %</strong>
+          </div>
+
+          <div class="output-box result">
+            <small>Output Pakan</small>
+            <strong>70 g · 7s</strong>
+          </div>
+
+          <div class="output-box">
+            <small>Status Porsi DOC</small>
+            <strong>DOC Besar</strong>
+          </div>
+
+          <div class="output-box">
+            <small>Stok Minum</small>
+            <strong>25% · Rendah</strong>
+          </div>
+
+
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span class="title-icon">
+            <i data-lucide="sliders-horizontal" class="icon"></i>
+          </span>
+          <h3>Variabel Input Fuzzy</h3>
+        </div>
+
+        <div class="card-sub">Himpunan fuzzy khusus DOC umur 1–14 hari</div>
+
+        <div class="input-grid">
+          <div class="input-box">
+            <div class="box-title">
+              <i data-lucide="calendar-days" class="icon-sm"></i>
+              <h4>Umur Anak Ayam</h4>
+            </div>
+            <p>
+              • DOC Awal (1-3 hari)<br />
+              • DOC Tengah (4-7 hari)<br />
+              • DOC Lanjut (8-14 hari)
+            </p>
+          </div>
+
+          <div class="input-box">
+            <div class="box-title">
+              <i data-lucide="thermometer" class="icon-sm"></i>
+              <h4>Suhu Brooding</h4>
+            </div>
+            <p>
+              • Dingin (&lt;29°C)<br />
+              • Ideal (29-33°C)<br />
+              • Panas (&gt;33°C)
+            </p>
+          </div>
+
+          <div class="input-box">
+            <div class="box-title">
+              <i data-lucide="droplets" class="icon-sm"></i>
+              <h4>Kelembapan</h4>
+            </div>
+            <p>
+              • Kering (&lt;60%)<br />
+              • Normal (60-75%)<br />
+              • Lembap (&gt;75%)
+            </p>
+          </div>
+
+          <div class="input-box">
+            <div class="box-title">
+              <i data-lucide="wheat" class="icon-sm"></i>
+              <h4>Stok Pakan</h4>
+            </div>
+            <p>
+              • DOC Kecil = Sedikit (&lt;30%)<br />
+              • DOC Normal = Cukup (30-70%)<br />
+              • DOC Besar = Banyak (&gt;70%)
+            </p>
+          </div>
+
+          <div class="input-box">
+            <div class="box-title">
+              <i data-lucide="glass-water" class="icon-sm"></i>
+              <h4>Stok Minum</h4>
+            </div>
+            <p>
+              • Rendah (&lt;30%)<br />
+              • Normal (30-70%)<br />
+              • Penuh (&gt;70%)
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="section-title">
+        <span class="title-icon">
+          <i data-lucide="list-checks" class="icon"></i>
+        </span>
+        <h3>Rule Base Anak Ayam</h3>
+      </div>
+
+      <div class="card-sub">Kombinasi IF umur DOC, suhu, dan kelembapan THEN output pakan</div>
+
+      <div class="table-wrapper">
+        <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Umur</th>
+            <th>Suhu</th>
+            <th>Kelembapan</th>
+            <th>Output</th>
+            <th>Nilai (g)</th>
+            <th>Durasi</th>
+          </tr>
+        </thead>
+
+<tbody>
+  <tr><td>1</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Banyak</span></td><td>30</td><td>4s</td></tr>
+  <tr><td>2</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Banyak</span></td><td>30</td><td>4s</td></tr>
+  <tr><td>3</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedang</span></td><td>20</td><td>3s</td></tr>
+  
+  <tr><td>4</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Sedang</span></td><td>25</td><td>3s</td></tr>
+  <tr><td>5</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Sedang</span></td><td>20</td><td>3s</td></tr>
+  <tr><td>6</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>15</td><td>2s</td></tr>
+
+  <tr><td>7</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Sedang</span></td><td>20</td><td>3s</td></tr>
+  <tr><td>8</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>15</td><td>2s</td></tr>
+  <tr><td>9</td><td><span class="pill">DOC Awal</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>10</td><td>2s</td></tr>
+
+  <tr><td>10</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Banyak</span></td><td>60</td><td>6s</td></tr>
+  <tr><td>11</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Banyak</span></td><td>55</td><td>6s</td></tr>
+  <tr><td>12</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedang</span></td><td>45</td><td>5s</td></tr>
+
+  <tr><td>13</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Banyak</span></td><td>55</td><td>6s</td></tr>
+  <tr><td>14</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Sedang</span></td><td>50</td><td>5s</td></tr>
+  <tr><td>15</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">PakanSedikit</span></td><td>40</td><td>4s</td></tr>
+
+  <tr><td>16</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Sedang</span></td><td>45</td><td>5s</td></tr>
+  <tr><td>17</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>40</td><td>4s</td></tr>
+  <tr><td>18</td><td><span class="pill">DOC Tengah</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>35</td><td>4s</td></tr>
+
+  <tr><td>19</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Banyak</span></td><td>90</td><td>9s</td></tr>
+  <tr><td>20</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Banyak</span></td><td>85</td><td>8s</td></tr>
+  <tr><td>21</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Dingin</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedang</span></td><td>75</td><td>7s</td></tr>
+
+  <tr><td>22</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Banyak</span></td><td>80</td><td>8s</td></tr>
+  <tr><td>23</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Sedang</span></td><td>70</td><td>7s</td></tr>
+  <tr><td>24</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Ideal</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedang</span></td><td>65</td><td>6s</td></tr>
+
+  <tr><td>25</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Kering</span></td><td><span class="output-text">Pakan Sedang</span></td><td>65</td><td>6s</td></tr>
+  <tr><td>26</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Normal</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>60</td><td>6s</td></tr>
+  <tr><td>27</td><td><span class="pill">DOC Lanjut</span></td><td><span class="pill">Panas</span></td><td><span class="pill">Lembap</span></td><td><span class="output-text">Pakan Sedikit</span></td><td>50</td><td>5s</td></tr>
+</tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('mobile-open');
+    }
+
+    function toggleAdminMenu() {
+      document.getElementById('adminMenu').classList.toggle('active');
+    }
+
+    function updateJamIndonesia() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const opsiJam = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      document.getElementById('tanggalSekarang').textContent =
+        sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+      document.getElementById('jamSekarang').textContent =
+        sekarang.toLocaleTimeString('id-ID', opsiJam);
+    }
+
+    function toggleNotif() {
+      document.getElementById('notifPopup').classList.toggle('active');
+    }
+
+    window.addEventListener('click', function (event) {
+      const popup = document.getElementById('notifPopup');
+      const button = document.querySelector('.notif-btn');
+      const sidebar = document.getElementById('sidebar');
+      const mobileBtn = document.querySelector('.mobile-menu-btn');
+      const adminDropdown = document.querySelector('.admin-dropdown');
+      const adminMenu = document.getElementById('adminMenu');
+
+      if (popup && button && !button.contains(event.target) && !popup.contains(event.target)) {
+        popup.classList.remove('active');
+      }
+
+      if (adminDropdown && adminMenu && !adminDropdown.contains(event.target)) {
+        adminMenu.classList.remove('active');
+      }
+
+      if (
+        window.innerWidth <= 768 &&
+        sidebar &&
+        mobileBtn &&
+        !sidebar.contains(event.target) &&
+        !mobileBtn.contains(event.target)
+      ) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+
+    lucide.createIcons();
+    updateJamIndonesia();
+    setInterval(updateJamIndonesia, 1000);
+  </script>
+</body>
+</html>

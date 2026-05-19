@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>User Management - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html" class="active"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+      <div class="sidebar-card clock-card">
+        <i data-lucide="clock" class="icon-sm"></i>
+        <span id="tanggalSekarang">-</span><br />
+        <span id="jamSekarang">-</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>User Management</h1>
+          <p>Kelola akun, role, dan akses pengguna sistem.</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+
+          <!-- ADMIN DROPDOWN -->
+          <div class="admin-dropdown">
+
+            <button class="admin-card" onclick="toggleAdminMenu()">
+              <div class="admin-avatar">
+                <i data-lucide="user" class="icon"></i>
+              </div>
+
+              <div>
+                <div class="admin-name">Admin</div>
+                <div class="admin-role">Pengelola</div>
+              </div>
+
+              <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div class="admin-menu" id="adminMenu">
+
+              <a href="profil.html" class="admin-menu-item">
+                <i data-lucide="user-circle" class="icon-sm"></i>
+                Profil Saya
+              </a>
+
+              <a href="pengaturan.html" class="admin-menu-item">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan
+              </a>
+
+              <div class="menu-divider"></div>
+
+              <a href="login.html" class="admin-menu-item logout-item">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Logout
+              </a>
+
+            </div>
+
+          </div>
+
+        <script>
+          function toggleAdminMenu() {
+            document
+              .getElementById('adminMenu')
+              .classList.toggle('active');
+          }
+
+          window.addEventListener('click', function(e){
+
+            const adminDropdown =
+              document.querySelector('.admin-dropdown');
+
+            const adminMenu =
+              document.getElementById('adminMenu');
+
+            if(
+              adminDropdown &&
+              !adminDropdown.contains(e.target)
+            ){
+              adminMenu.classList.remove('active');
+            }
+
+          });
+        </script>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">3</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>3 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="triangle-alert" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Suhu Kandang Tinggi</h5>
+                  <p>Suhu mencapai 32°C pada kandang utama.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wheat" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wifi" class="icon"></i>
+                </div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <section class="user-stat-grid">
+      <div class="user-stat-card">
+        <div>
+          <h4>Total Pengguna</h4>
+          <h2>4</h2>
+          <p>Akun terdaftar</p>
+        </div>
+        <div class="user-stat-icon">
+          <i data-lucide="users" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="user-stat-card">
+        <div>
+          <h4>Admin</h4>
+          <h2>1</h2>
+          <p>Akses penuh</p>
+        </div>
+        <div class="user-stat-icon orange">
+          <i data-lucide="shield-check" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="user-stat-card">
+        <div>
+          <h4>Operator</h4>
+          <h2>2</h2>
+          <p>Akses kontrol kandang</p>
+        </div>
+        <div class="user-stat-icon green">
+          <i data-lucide="user-check" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="user-stat-card">
+        <div>
+          <h4>Nonaktif</h4>
+          <h2>1</h2>
+          <p>Akun dibatasi</p>
+        </div>
+        <div class="user-stat-icon red">
+          <i data-lucide="user-x" class="icon-lg"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="user-management-grid">
+      <div class="user-form-card">
+        <div class="form-header">
+          <div>
+            <h2>Tambah Akun Pengguna</h2>
+            <p>Atur informasi, role, dan status akun pengguna.</p>
+          </div>
+
+          <div class="user-icon-box">
+            <i data-lucide="user-plus" class="icon-lg"></i>
+          </div>
+        </div>
+
+        <form class="user-form" onsubmit="saveUser(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Lengkap</label>
+              <input type="text" placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Masukkan email" required>
+            </div>
+
+            <div class="form-group">
+              <label>No. Telepon</label>
+              <input type="text" placeholder="Masukkan nomor telepon">
+            </div>
+
+            <div class="form-group">
+              <label>Role Pengguna</label>
+              <select required>
+                <option value="">Pilih Role</option>
+                <option>Admin</option>
+                <option>Operator</option>
+                <option>Supervisor</option>
+                <option>Teknisi IoT</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="userPassword" placeholder="Masukkan password" required>
+            </div>
+
+            <div class="form-group">
+              <label>Konfirmasi Password</label>
+              <input type="password" id="confirmUserPassword" placeholder="Ulangi password" required>
+            </div>
+          </div>
+
+          <div class="switch-wrapper">
+            <div>
+              <h4>Status Pengguna</h4>
+              <p>Aktifkan akun pengguna baru</p>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn-cancel">Reset</button>
+
+            <button type="submit" class="btn-save">
+              <i data-lucide="save" class="icon-sm"></i>
+              Simpan Pengguna
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="user-list-card">
+        <div class="list-header">
+          <div>
+            <h2>Daftar Pengguna</h2>
+            <p>Pengguna yang memiliki akses ke dashboard.</p>
+          </div>
+
+          <div class="search-box">
+            <i data-lucide="search" class="icon-sm"></i>
+            <input type="text" placeholder="Cari pengguna...">
+          </div>
+        </div>
+
+        <div class="user-table-wrapper">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Pengguna</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Login Terakhir</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>
+                  <div class="table-user">
+                    <div class="table-avatar">A</div>
+                    <div>
+                      <h5>Admin SmartCoop</h5>
+                      <p>admin@smartcoop.id</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge admin">Admin</span></td>
+                <td><span class="status-badge active">Aktif</span></td>
+                <td>Hari ini</td>
+                <td>
+                  <div class="action-buttons">
+                    <button onclick="openModal('editUserModal')" title="Edit">
+                      <i data-lucide="edit-3" class="icon-sm"></i>
+                    </button>
+                    <button class="delete" onclick="deleteUser()" title="Hapus">
+                      <i data-lucide="trash-2" class="icon-sm"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="table-user">
+                    <div class="table-avatar">O</div>
+                    <div>
+                      <h5>Operator Kandang</h5>
+                      <p>operator@smartcoop.id</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge operator">Operator</span></td>
+                <td><span class="status-badge active">Aktif</span></td>
+                <td>Kemarin</td>
+                <td>
+                  <div class="action-buttons">
+                    <button onclick="openModal('editUserModal')" title="Edit">
+                      <i data-lucide="edit-3" class="icon-sm"></i>
+                    </button>
+                    <button class="delete" onclick="deleteUser()" title="Hapus">
+                      <i data-lucide="trash-2" class="icon-sm"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="table-user">
+                    <div class="table-avatar">T</div>
+                    <div>
+                      <h5>Teknisi IoT</h5>
+                      <p>teknisi@smartcoop.id</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge teknisi">Teknisi IoT</span></td>
+                <td><span class="status-badge inactive">Nonaktif</span></td>
+                <td>3 hari lalu</td>
+                <td>
+                  <div class="action-buttons">
+                    <button onclick="openModal('editUserModal')" title="Edit">
+                      <i data-lucide="edit-3" class="icon-sm"></i>
+                    </button>
+                    <button class="delete" onclick="deleteUser()" title="Hapus">
+                      <i data-lucide="trash-2" class="icon-sm"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="editUserModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Edit Pengguna</h3>
+
+          <button type="button" onclick="closeModal('editUserModal')">
+            <i data-lucide="x" class="icon-sm"></i>
+          </button>
+        </div>
+
+        <form class="modal-form" onsubmit="updateUser(event)">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" value="Admin SmartCoop">
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" value="admin@smartcoop.id">
+          </div>
+
+          <div class="form-group">
+            <label>Role</label>
+            <select>
+              <option selected>Admin</option>
+              <option>Operator</option>
+              <option>Supervisor</option>
+              <option>Teknisi IoT</option>
+            </select>
+          </div>
+
+          <div class="switch-wrapper">
+            <div>
+              <h4>Status Akun</h4>
+              <p>Aktifkan atau nonaktifkan pengguna</p>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal('editUserModal')">
+              Batal
+            </button>
+
+            <button type="submit" class="btn-save">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+
+      if (sidebar) {
+        sidebar.classList.toggle('mobile-open');
+      }
+    }
+
+    function updateJamIndonesia() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const opsiJam = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      document.getElementById('tanggalSekarang').textContent =
+        sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+      document.getElementById('jamSekarang').textContent =
+        sekarang.toLocaleTimeString('id-ID', opsiJam);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function saveUser(event) {
+      event.preventDefault();
+
+      const password = document.getElementById('userPassword').value;
+      const confirmPassword = document.getElementById('confirmUserPassword').value;
+
+      if (password !== confirmPassword) {
+        alert('Password dan konfirmasi password tidak sama.');
+        return;
+      }
+
+      if (password.length < 6) {
+        alert('Password minimal 6 karakter.');
+        return;
+      }
+
+      alert('Pengguna berhasil ditambahkan.');
+      event.target.reset();
+    }
+
+    function updateUser(event) {
+      event.preventDefault();
+
+      alert('Data pengguna berhasil diperbarui.');
+      closeModal('editUserModal');
+    }
+
+    function deleteUser() {
+      const yakin = confirm('Yakin ingin menghapus pengguna ini?');
+
+      if (yakin) {
+        alert('Pengguna berhasil dihapus.');
+      }
+    }
+
+    window.addEventListener('click', function(event) {
+      document.querySelectorAll('.modal-overlay').forEach(function(modal) {
+        if (event.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+
+    lucide.createIcons();
+    updateJamIndonesia();
+    setInterval(updateJamIndonesia, 1000);
+  </script>
+</body>
+</html>

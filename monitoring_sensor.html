@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Sensor - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+   <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html" class="active"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+      <div class="sidebar-card clock-card">
+        <i data-lucide="clock" class="icon-sm"></i>
+        <span id="tanggalSekarang">-</span><br />
+        <span id="jamSekarang">-</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Buka menu">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>Monitoring Sensor</h1>
+          <p>Detail pembacaan semua sensor IoT secara real-time.</p>
+        </div>
+      </div>
+
+        <div class="topbar-actions">
+
+          <!-- ADMIN DROPDOWN -->
+          <div class="admin-dropdown">
+
+            <button class="admin-card" onclick="toggleAdminMenu()">
+              <div class="admin-avatar">
+                <i data-lucide="user" class="icon"></i>
+              </div>
+
+              <div>
+                <div class="admin-name">Admin</div>
+                <div class="admin-role">Pengelola</div>
+              </div>
+
+              <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div class="admin-menu" id="adminMenu">
+
+              <a href="profil.html" class="admin-menu-item">
+                <i data-lucide="user-circle" class="icon-sm"></i>
+                Profil Saya
+              </a>
+
+              <a href="pengaturan.html" class="admin-menu-item">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan
+              </a>
+
+              <div class="menu-divider"></div>
+
+              <a href="login.html" class="admin-menu-item logout-item">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Logout
+              </a>
+
+            </div>
+
+          </div>
+
+        <script>
+          function toggleAdminMenu() {
+            document
+              .getElementById('adminMenu')
+              .classList.toggle('active');
+          }
+
+          window.addEventListener('click', function(e){
+
+            const adminDropdown =
+              document.querySelector('.admin-dropdown');
+
+            const adminMenu =
+              document.getElementById('adminMenu');
+
+            if(
+              adminDropdown &&
+              !adminDropdown.contains(e.target)
+            ){
+              adminMenu.classList.remove('active');
+            }
+
+          });
+        </script>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">3</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>3 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="triangle-alert" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Suhu Kandang Tinggi</h5>
+                  <p>Suhu mencapai 32°C.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wheat" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wifi" class="icon"></i>
+                </div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <section class="sensor-grid">
+      <div class="sensor-card">
+        <div class="sensor-top">
+          <div>
+            <h3>DHT22</h3>
+            <p>Suhu & Kelembapan</p>
+          </div>
+          <div class="sensor-icon">
+            <i data-lucide="thermometer" class="icon-lg"></i>
+          </div>
+        </div>
+        <div class="sensor-value">28.4°C / 79.2%</div>
+        <div class="sensor-status">
+          <div class="dot"></div>
+          Aktif & Terhubung
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="sensor-top">
+          <div>
+            <h3>Ultrasonik #1</h3>
+            <p>Level Pakan</p>
+          </div>
+          <div class="sensor-icon">
+            <i data-lucide="wheat" class="icon"></i>
+          </div>
+        </div>
+        <div class="sensor-value">65%</div>
+        <div class="sensor-status">
+          <div class="dot"></div>
+          Aktif & Terhubung
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="sensor-top">
+          <div>
+            <h3>Ultrasonik #2</h3>
+            <p>Level Air</p>
+          </div>
+          <div class="sensor-icon">
+            <i data-lucide="droplets" class="icon-lg"></i>
+          </div>
+        </div>
+        <div class="sensor-value">78%</div>
+        <div class="sensor-status">
+          <div class="dot"></div>
+          Aktif & Terhubung
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="sensor-top">
+          <div>
+            <h3>Loadcell</h3>
+            <p>Berat Pakan</p>
+          </div>
+          <div class="sensor-icon">
+            <i data-lucide="scale" class="icon-lg"></i>
+          </div>
+        </div>
+        <div class="sensor-value">12.4 Kg</div>
+        <div class="sensor-status">
+          <div class="dot"></div>
+          Aktif & Terhubung
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="sensor-top">
+          <div>
+            <h3>Hall Sensor</h3>
+            <p>Putaran Motor</p>
+          </div>
+          <div class="sensor-icon">
+            <i data-lucide="rotate-cw" class="icon-lg"></i>
+          </div>
+        </div>
+        <div class="sensor-value">0 RPM</div>
+        <div class="sensor-status">
+          <div class="dot"></div>
+          Aktif & Terhubung
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="sensor-top">
+          <div>
+            <h3>RTC DS3231</h3>
+            <p>Jadwal Otomatis</p>
+          </div>
+          <div class="sensor-icon">
+            <i data-lucide="clock-3" class="icon-lg"></i>
+          </div>
+        </div>
+        <div class="sensor-value">17:39:40</div>
+        <div class="sensor-status">
+          <div class="dot"></div>
+          Aktif & Terhubung
+        </div>
+      </div>
+    </section>
+
+    <section class="indicator-card">
+      <div class="indicator-title">
+        <span class="title-icon">
+          <i data-lucide="bar-chart-3" class="icon"></i>
+        </span>
+        <h2>Indikator Stok</h2>
+      </div>
+
+      <p>Pakan dan air berdasarkan sensor ultrasonik</p>
+
+      <div class="indicator-item">
+        <div class="indicator-label">
+          <span>Pakan</span>
+          <span>65% · 12.4 Kg</span>
+        </div>
+
+        <div class="indicator-bar">
+          <div class="indicator-fill" style="width:65%"></div>
+        </div>
+      </div>
+
+      <div class="indicator-item">
+        <div class="indicator-label">
+          <span>Air</span>
+          <span>78%</span>
+        </div>
+
+        <div class="indicator-bar">
+          <div class="indicator-fill" style="width:78%"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('mobile-open');
+    }
+
+    function updateJamIndonesia() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const opsiJam = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      document.getElementById('tanggalSekarang').textContent =
+        sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+      document.getElementById('jamSekarang').textContent =
+        sekarang.toLocaleTimeString('id-ID', opsiJam);
+    }
+
+    function toggleNotif() {
+      document.getElementById('notifPopup').classList.toggle('active');
+    }
+
+    window.addEventListener('click', function (event) {
+      const popup = document.getElementById('notifPopup');
+      const button = document.querySelector('.notif-btn');
+      const sidebar = document.getElementById('sidebar');
+      const mobileBtn = document.querySelector('.mobile-menu-btn');
+
+      if (popup && button && !button.contains(event.target) && !popup.contains(event.target)) {
+        popup.classList.remove('active');
+      }
+
+      if (
+        window.innerWidth <= 768 &&
+        sidebar &&
+        mobileBtn &&
+        !sidebar.contains(event.target) &&
+        !mobileBtn.contains(event.target)
+      ) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+
+    lucide.createIcons();
+    updateJamIndonesia();
+    setInterval(updateJamIndonesia, 1000);
+  </script>
+</body>
+</html>

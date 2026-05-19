@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Data - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html" class="active"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+      <div class="sidebar-card clock-card">
+        <i data-lucide="clock" class="icon-sm"></i>
+        <span id="tanggalSekarang">-</span><br />
+        <span id="jamSekarang">-</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Buka menu">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>Riwayat Data</h1>
+          <p>Histori pembacaan sensor 24 jam terakhir.</p>
+        </div>
+      </div>
+
+        <div class="topbar-actions">
+
+          <!-- ADMIN DROPDOWN -->
+          <div class="admin-dropdown">
+
+            <button class="admin-card" onclick="toggleAdminMenu()">
+              <div class="admin-avatar">
+                <i data-lucide="user" class="icon"></i>
+              </div>
+
+              <div>
+                <div class="admin-name">Admin</div>
+                <div class="admin-role">Pengelola</div>
+              </div>
+
+              <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div class="admin-menu" id="adminMenu">
+
+              <a href="profil.html" class="admin-menu-item">
+                <i data-lucide="user-circle" class="icon-sm"></i>
+                Profil Saya
+              </a>
+
+              <a href="pengaturan.html" class="admin-menu-item">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan
+              </a>
+
+              <div class="menu-divider"></div>
+
+              <a href="login.html" class="admin-menu-item logout-item">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Logout
+              </a>
+
+            </div>
+
+          </div>
+
+        <script>
+          function toggleAdminMenu() {
+            document
+              .getElementById('adminMenu')
+              .classList.toggle('active');
+          }
+
+          window.addEventListener('click', function(e){
+
+            const adminDropdown =
+              document.querySelector('.admin-dropdown');
+
+            const adminMenu =
+              document.getElementById('adminMenu');
+
+            if(
+              adminDropdown &&
+              !adminDropdown.contains(e.target)
+            ){
+              adminMenu.classList.remove('active');
+            }
+
+          });
+        </script>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">3</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>3 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="triangle-alert" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Suhu Kandang Tinggi</h5>
+                  <p>Suhu mencapai 32°C.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wheat" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wifi" class="icon"></i>
+                </div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-head">
+        <div class="table-title">
+          <span class="title-icon">
+            <i data-lucide="history" class="icon"></i>
+          </span>
+
+          <div>
+            <h3>Tabel Riwayat</h3>
+            <p>24 entri</p>
+          </div>
+        </div>
+
+        <div class="table-actions">
+          <input type="text" class="search-box" placeholder="Cari data..." id="searchInput" />
+          <button class="export-btn" type="button">
+            <i data-lucide="download" class="icon-sm"></i>
+            Ekspor
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Suhu (°C)</th>
+              <th>Kelembapan (%)</th>
+              <th>Pakan (%)</th>
+              <th>Air (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr><td>18:00</td><td>28.6</td><td>78.2</td><td>83.7</td><td>90.6</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>17:00</td><td>29.8</td><td>78.9</td><td>81.6</td><td>89.0</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>16:00</td><td>30.7</td><td>78.6</td><td>80.7</td><td>87.6</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>15:00</td><td>30.9</td><td>77.5</td><td>77.8</td><td>85.9</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>14:00</td><td>31.0</td><td>76.2</td><td>77.1</td><td>84.7</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>13:00</td><td>32.0</td><td>72.8</td><td>77.6</td><td>84.2</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>12:00</td><td>31.2</td><td>71.6</td><td>73.2</td><td>84.3</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>11:00</td><td>31.1</td><td>69.6</td><td>71.9</td><td>82.9</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>10:00</td><td>29.9</td><td>67.6</td><td>71.2</td><td>81.0</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>09:00</td><td>29.5</td><td>66.2</td><td>69.7</td><td>80.0</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>08:00</td><td>27.8</td><td>64.4</td><td>70.4</td><td>76.6</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>07:00</td><td>26.7</td><td>64.5</td><td>69.9</td><td>76.5</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>06:00</td><td>26.1</td><td>63.7</td><td>67.1</td><td>73.6</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>05:00</td><td>26.1</td><td>63.0</td><td>67.6</td><td>73.5</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>04:00</td><td>26.2</td><td>63.4</td><td>65.5</td><td>72.1</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>03:00</td><td>26.2</td><td>64.6</td><td>64.1</td><td>71.2</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>02:00</td><td>26.6</td><td>65.9</td><td>61.0</td><td>67.9</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>01:00</td><td>27.4</td><td>67.6</td><td>60.2</td><td>68.9</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>00:00</td><td>27.9</td><td>69.9</td><td>60.3</td><td>67.0</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>23:00</td><td>29.3</td><td>70.5</td><td>60.5</td><td>64.3</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>22:00</td><td>29.7</td><td>73.6</td><td>57.3</td><td>63.9</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>21:00</td><td>30.8</td><td>74.8</td><td>57.2</td><td>61.8</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>20:00</td><td>30.8</td><td>77.6</td><td>57.1</td><td>61.1</td><td><span class="status-badge">Normal</span></td></tr>
+            <tr><td>19:00</td><td>31.5</td><td>77.3</td><td>52.9</td><td>60.5</td><td><span class="status-badge">Normal</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('mobile-open');
+    }
+
+    function updateJamIndonesia() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const opsiJam = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      document.getElementById('tanggalSekarang').textContent =
+        sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+      document.getElementById('jamSekarang').textContent =
+        sekarang.toLocaleTimeString('id-ID', opsiJam);
+    }
+
+    function toggleNotif() {
+      document.getElementById('notifPopup').classList.toggle('active');
+    }
+
+    window.addEventListener('click', function (event) {
+      const popup = document.getElementById('notifPopup');
+      const button = document.querySelector('.notif-btn');
+      const sidebar = document.getElementById('sidebar');
+      const mobileBtn = document.querySelector('.mobile-menu-btn');
+
+      if (popup && button && !button.contains(event.target) && !popup.contains(event.target)) {
+        popup.classList.remove('active');
+      }
+
+      if (
+        window.innerWidth <= 768 &&
+        sidebar &&
+        mobileBtn &&
+        !sidebar.contains(event.target) &&
+        !mobileBtn.contains(event.target)
+      ) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const rows = document.querySelectorAll('#historyTable tbody tr');
+
+    searchInput.addEventListener('input', function () {
+      const keyword = this.value.toLowerCase();
+
+      rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(keyword) ? '' : 'none';
+      });
+    });
+
+    lucide.createIcons();
+    updateJamIndonesia();
+    setInterval(updateJamIndonesia, 1000);
+  </script>
+</body>
+</html>

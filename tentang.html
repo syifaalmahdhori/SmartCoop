@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Sistem - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html" class="active"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+
+      <div class="sidebar-card clock-card">
+        <i data-lucide="clock" class="icon-sm"></i>
+        <span id="tanggalSekarang">-</span><br />
+        <span id="jamSekarang">-</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Buka menu">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>Tentang Sistem</h1>
+          <p>Sistem monitoring kandang ayam berbasis IoT dan fuzzy logic Sugeno.</p>
+        </div>
+      </div>
+
+        <div class="topbar-actions">
+
+          <!-- ADMIN DROPDOWN -->
+          <div class="admin-dropdown">
+
+            <button class="admin-card" onclick="toggleAdminMenu()">
+              <div class="admin-avatar">
+                <i data-lucide="user" class="icon"></i>
+              </div>
+
+              <div>
+                <div class="admin-name">Admin</div>
+                <div class="admin-role">Pengelola</div>
+              </div>
+
+              <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div class="admin-menu" id="adminMenu">
+
+              <a href="profil.html" class="admin-menu-item">
+                <i data-lucide="user-circle" class="icon-sm"></i>
+                Profil Saya
+              </a>
+
+              <a href="pengaturan.html" class="admin-menu-item">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan
+              </a>
+
+              <div class="menu-divider"></div>
+
+              <a href="login.html" class="admin-menu-item logout-item">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Logout
+              </a>
+
+            </div>
+
+          </div>
+
+        <script>
+          function toggleAdminMenu() {
+            document
+              .getElementById('adminMenu')
+              .classList.toggle('active');
+          }
+
+          window.addEventListener('click', function(e){
+
+            const adminDropdown =
+              document.querySelector('.admin-dropdown');
+
+            const adminMenu =
+              document.getElementById('adminMenu');
+
+            if(
+              adminDropdown &&
+              !adminDropdown.contains(e.target)
+            ){
+              adminMenu.classList.remove('active');
+            }
+
+          });
+        </script>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">3</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>3 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon"><i data-lucide="triangle-alert" class="icon"></i></div>
+                <div>
+                  <h5>Suhu Kandang Tinggi</h5>
+                  <p>Suhu mencapai 32°C.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon"><i data-lucide="wheat" class="icon"></i></div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon"><i data-lucide="wifi" class="icon"></i></div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <div class="card">
+        <div class="section-title">
+          <span class="title-icon"><i data-lucide="file-text" class="icon"></i></span>
+          <h3>Deskripsi Sistem</h3>
+        </div>
+
+        <div class="card-sub">Ringkasan project skripsi</div>
+
+        <div class="desc">
+          SmartCoop adalah sistem monitoring dan otomasi kandang ayam berbasis
+          <b>Internet of Things (IoT)</b> yang dirancang untuk membantu proses
+          pemeliharaan anak ayam DOC secara otomatis dan real-time.
+          <br><br>
+          Sistem menggunakan mikrokontroler <b>ESP32</b> sebagai pusat kendali
+          untuk membaca berbagai sensor lingkungan seperti sensor suhu,
+          kelembapan, level pakan, level air, dan sensor berat pakan.
+          <br><br>
+          Data sensor kemudian diproses menggunakan metode
+          <b>Fuzzy Logic Sugeno</b> untuk menentukan jumlah pakan,
+          durasi motor servo, serta pengambilan keputusan otomatis
+          berdasarkan kondisi kandang secara real-time.
+          <br><br>
+          Sistem fuzzy pada prototype ini dirancang khusus untuk
+          <b>10 ekor anak ayam DOC umur 1–14 hari</b>.
+          Perhitungan fuzzy menggunakan parameter:
+          <br>
+          • Umur DOC<br>
+          • Suhu kandang<br>
+          • Kelembapan kandang
+          <br><br>
+          Output fuzzy berupa:    
+          <br>
+          • Jumlah pakan (gram)<br>
+          • Durasi bukaan servo
+          <br><br>
+          Jumlah pakan yang diberikan akan menyesuaikan kondisi kandang
+          dan fase pertumbuhan DOC sehingga pemberian pakan menjadi
+          lebih efisien, otomatis, dan sesuai kebutuhan anak ayam.
+          <br><br>
+          Sistem dapat dimonitor melalui dashboard web sehingga peternak
+          dapat melihat kondisi kandang, status perangkat,
+          dan proses pemberian pakan dari mana saja secara online.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span class="title-icon"><i data-lucide="cpu" class="icon"></i></span>
+          <h3>Komponen Hardware</h3>
+        </div>
+
+        <div class="card-sub">Daftar perangkat yang digunakan</div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="microchip" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>ESP32 DevKit V1</h4>
+              <p>Mikrokontroler utama sistem IoT</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="thermometer" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>DHT22</h4>
+              <p>Sensor suhu dan kelembapan kandang</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="scale" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>Loadcell + HX711</h4>
+              <p>Sensor berat pakan otomatis</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="ruler" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>HC-SR04</h4>
+              <p>Sensor level stok pakan dan air</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="rotate-cw" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>Servo Motor SG90</h4>
+              <p>Pengontrol buka tutup saluran pakan</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="fan" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>Kipas DC</h4>
+              <p>Sirkulasi udara kandang otomatis</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="lightbulb" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>Lampu Pemanas</h4>
+              <p>Menjaga suhu kandang DOC tetap stabil</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="clock-3" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>RTC DS3231</h4>
+              <p>Penjadwalan pemberian pakan otomatis</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">OK</span>
+        </div>
+
+        <div class="hardware-item">
+          <div class="hardware-title">
+            <span class="hardware-icon">
+              <i data-lucide="wifi" class="icon-sm"></i>
+            </span>
+
+            <div>
+              <h4>WiFi Monitoring</h4>
+              <p>Pengiriman data real-time ke dashboard</p>
+            </div>
+          </div>
+
+          <span class="ok-badge">ONLINE</span>
+        </div>
+    </div>
+  </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span class="title-icon"><i data-lucide="list-checks" class="icon"></i></span>
+        <h3>Cara Kerja Singkat</h3>
+      </div>
+
+      <div class="card-sub">Alur sistem SmartCoop</div>
+
+        <ol class="workflow">
+
+          <li>
+            Sensor membaca kondisi kandang seperti suhu,
+            kelembapan, level pakan, dan berat pakan secara real-time.
+          </li>
+
+          <li>
+            ESP32 memproses data sensor dan mengirimkan data
+            ke dashboard web menggunakan koneksi WiFi.
+          </li>
+
+          <li>
+            Sistem dirancang untuk prototype kandang berisi
+            <b>10 ekor anak ayam DOC umur 1–14 hari</b>.
+          </li>
+
+          <li>
+            Metode Fuzzy Logic Sugeno menghitung jumlah pakan
+            berdasarkan umur DOC, suhu, dan kelembapan kandang.
+          </li>
+
+          <li>
+            Hasil output fuzzy berupa jumlah pakan (gram)
+            dan durasi bukaan servo otomatis.
+          </li>
+
+          <li>
+            Servo motor membuka saluran pakan sesuai hasil
+            perhitungan fuzzy yang telah ditentukan.
+          </li>
+
+          <li>
+            Pengguna dapat memonitor kondisi kandang,
+            status perangkat, dan data sensor melalui dashboard web.
+          </li>
+
+          <li>
+            Sistem memberikan notifikasi ketika kondisi kandang
+            berada di luar kondisi normal.
+          </li>
+
+        </ol>
+    </div>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('mobile-open');
+    }
+
+    function updateJamIndonesia() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const opsiJam = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      document.getElementById('tanggalSekarang').textContent =
+        sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+      document.getElementById('jamSekarang').textContent =
+        sekarang.toLocaleTimeString('id-ID', opsiJam);
+    }
+
+    function toggleNotif() {
+      document.getElementById('notifPopup').classList.toggle('active');
+    }
+
+    window.addEventListener('click', function (event) {
+      const popup = document.getElementById('notifPopup');
+      const button = document.querySelector('.notif-btn');
+      const sidebar = document.getElementById('sidebar');
+      const mobileBtn = document.querySelector('.mobile-menu-btn');
+
+      if (popup && button && !button.contains(event.target) && !popup.contains(event.target)) {
+        popup.classList.remove('active');
+      }
+
+      if (
+        window.innerWidth <= 768 &&
+        sidebar &&
+        mobileBtn &&
+        !sidebar.contains(event.target) &&
+        !mobileBtn.contains(event.target)
+      ) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+
+    lucide.createIcons();
+    updateJamIndonesia();
+    setInterval(updateJamIndonesia, 1000);
+  </script>
+</body>
+</html>

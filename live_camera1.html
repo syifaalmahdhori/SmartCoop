@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Live Camera - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html" class="active"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Buka menu">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>Live Camera</h1>
+          <p>Pantau kondisi kandang ayam secara real-time.</p>
+        </div>
+      </div>
+
+        <div class="topbar-actions">
+
+          <!-- ADMIN DROPDOWN -->
+          <div class="admin-dropdown">
+
+            <button class="admin-card" onclick="toggleAdminMenu()">
+              <div class="admin-avatar">
+                <i data-lucide="user" class="icon"></i>
+              </div>
+
+              <div>
+                <div class="admin-name">Admin</div>
+                <div class="admin-role">Pengelola</div>
+              </div>
+
+              <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div class="admin-menu" id="adminMenu">
+
+              <a href="profil.html" class="admin-menu-item">
+                <i data-lucide="user-circle" class="icon-sm"></i>
+                Profil Saya
+              </a>
+
+              <a href="pengaturan.html" class="admin-menu-item">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan
+              </a>
+
+              <div class="menu-divider"></div>
+
+              <a href="login.html" class="admin-menu-item logout-item">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Logout
+              </a>
+
+            </div>
+
+          </div>
+
+        <script>
+          function toggleAdminMenu() {
+            document
+              .getElementById('adminMenu')
+              .classList.toggle('active');
+          }
+
+          window.addEventListener('click', function(e){
+
+            const adminDropdown =
+              document.querySelector('.admin-dropdown');
+
+            const adminMenu =
+              document.getElementById('adminMenu');
+
+            if(
+              adminDropdown &&
+              !adminDropdown.contains(e.target)
+            ){
+              adminMenu.classList.remove('active');
+            }
+
+          });
+        </script>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">3</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>3 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="triangle-alert" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Suhu Kandang Tinggi</h5>
+                  <p>Suhu mencapai 32°C pada kandang utama.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wheat" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wifi" class="icon"></i>
+                </div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <section class="camera-stat-grid">
+      <div class="camera-stat-card">
+        <div>
+          <h4>Status Kamera</h4>
+          <h2>Online</h2>
+          <p>Streaming aktif</p>
+        </div>
+        <div class="camera-stat-icon green">
+          <i data-lucide="video" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="camera-stat-card">
+        <div>
+          <h4>Kualitas Sinyal</h4>
+          <h2>82%</h2>
+          <p>WiFi stabil</p>
+        </div>
+        <div class="camera-stat-icon blue">
+          <i data-lucide="wifi" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="camera-stat-card">
+        <div>
+          <h4>Resolusi</h4>
+          <h2>720p</h2>
+          <p>Mode hemat bandwidth</p>
+        </div>
+        <div class="camera-stat-icon orange">
+          <i data-lucide="monitor" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="camera-stat-card">
+        <div>
+          <h4>Last Update</h4>
+          <h2 id="cameraClock">--:--</h2>
+          <p>Waktu kamera aktif</p>
+        </div>
+        <div class="camera-stat-icon purple">
+          <i data-lucide="clock" class="icon-lg"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="camera-layout">
+      <div class="camera-card">
+        <div class="camera-header">
+          <div>
+            <h2>Kamera Kandang Utama</h2>
+            <p>Live preview dari ESP32-CAM.</p>
+          </div>
+
+          <div class="camera-live-badge">
+            <span></span>
+            LIVE
+          </div>
+        </div>
+
+        <div class="camera-preview" id="cameraPreview">
+          <!-- GANTI URL DI BAWAH INI DENGAN IP ESP32-CAM KAMU -->
+          <img
+            id="cameraStream"
+            src="http://192.168.1.100:81/stream"
+            alt="Live Camera ESP32-CAM"
+            onerror="showCameraOffline()"
+          >
+
+          <div class="camera-offline" id="cameraOffline">
+            <i data-lucide="camera-off" class="offline-icon"></i>
+            <h3>Kamera belum terhubung</h3>
+            <p>Ganti URL stream ESP32-CAM pada bagian <b>src</b> gambar.</p>
+          </div>
+        </div>
+
+        <div class="camera-actions">
+          <button type="button" onclick="refreshCamera()">
+            <i data-lucide="refresh-cw" class="icon-sm"></i>
+            Refresh
+          </button>
+
+          <button type="button" onclick="captureSnapshot()">
+            <i data-lucide="camera" class="icon-sm"></i>
+            Screenshot
+          </button>
+
+          <button type="button" onclick="toggleFullscreen()">
+            <i data-lucide="maximize" class="icon-sm"></i>
+            Fullscreen
+          </button>
+        </div>
+      </div>
+
+      <div class="camera-side-card">
+        <h3>Kontrol Kamera</h3>
+        <p>Pengaturan cepat kamera kandang.</p>
+
+        <div class="camera-control-list">
+          <div class="camera-control-item">
+            <div>
+              <h4>Night Vision</h4>
+              <p>Mode pantau malam hari</p>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="camera-control-item">
+            <div>
+              <h4>Lampu Kamera</h4>
+              <p>Bantu pencahayaan kandang</p>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="camera-control-item">
+            <div>
+              <h4>Auto Snapshot</h4>
+              <p>Ambil foto otomatis</p>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="camera-info-box">
+          <div>
+            <span>IP Camera</span>
+            <strong>192.168.1.100</strong>
+          </div>
+
+          <div>
+            <span>Port Stream</span>
+            <strong>81</strong>
+          </div>
+
+          <div>
+            <span>Device</span>
+            <strong>ESP32-CAM</strong>
+          </div>
+
+          <div>
+            <span>Status</span>
+            <strong class="green-text">Connected</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="camera-bottom-grid">
+      <div class="chart-card">
+        <h3>Log Kamera</h3>
+        <p>Riwayat aktivitas kamera kandang.</p>
+
+        <div class="camera-log-list">
+          <div class="camera-log-item">
+            <div class="camera-log-icon">
+              <i data-lucide="video" class="icon-sm"></i>
+            </div>
+            <div>
+              <h5>Streaming Aktif</h5>
+              <p>Kamera kandang utama berhasil tersambung.</p>
+            </div>
+            <span>Hari ini</span>
+          </div>
+
+          <div class="camera-log-item">
+            <div class="camera-log-icon">
+              <i data-lucide="camera" class="icon-sm"></i>
+            </div>
+            <div>
+              <h5>Snapshot Diambil</h5>
+              <p>Gambar kondisi kandang berhasil disimpan.</p>
+            </div>
+            <span>12:30</span>
+          </div>
+
+          <div class="camera-log-item">
+            <div class="camera-log-icon warning">
+              <i data-lucide="wifi-off" class="icon-sm"></i>
+            </div>
+            <div>
+              <h5>Koneksi Melemah</h5>
+              <p>Sinyal WiFi kamera sempat menurun.</p>
+            </div>
+            <span>Kemarin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Catatan Penggunaan</h3>
+        <p>Konfigurasi untuk ESP32-CAM.</p>
+
+        <div class="camera-note">
+          <p>
+            Ganti URL stream pada tag gambar:
+          </p>
+
+          <code>
+            http://IP_ESP32_CAM:81/stream
+          </code>
+
+          <p>
+            Contoh:
+          </p>
+
+          <code>
+            http://192.168.1.100:81/stream
+          </code>
+
+          <p>
+            Pastikan laptop dan ESP32-CAM berada pada jaringan WiFi yang sama.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+
+      if (sidebar) {
+        sidebar.classList.toggle('mobile-open');
+      }
+    }
+
+    function updateCameraClock() {
+      const now = new Date();
+
+      document.getElementById('cameraClock').textContent =
+        now.toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZone: 'Asia/Jakarta'
+        });
+    }
+
+    function refreshCamera() {
+      const img = document.getElementById('cameraStream');
+      const offline = document.getElementById('cameraOffline');
+
+      offline.style.display = 'none';
+      img.style.display = 'block';
+
+      const baseUrl = 'http://192.168.1.100:81/stream';
+      img.src = baseUrl + '?t=' + new Date().getTime();
+    }
+
+    function showCameraOffline() {
+      document.getElementById('cameraStream').style.display = 'none';
+      document.getElementById('cameraOffline').style.display = 'flex';
+      lucide.createIcons();
+    }
+
+    function captureSnapshot() {
+      alert('Screenshot kamera berhasil diambil.');
+    }
+
+    function toggleFullscreen() {
+      const cameraPreview = document.getElementById('cameraPreview');
+
+      if (cameraPreview.requestFullscreen) {
+        cameraPreview.requestFullscreen();
+      }
+    }
+
+
+    lucide.createIcons();
+
+  </script>
+</body>
+</html>

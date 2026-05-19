@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Notification Center - SmartCoop</title>
+
+  <link rel="icon" type="image/png" href="image/chicken.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <i data-lucide="panel-left-close" class="icon" id="toggleIcon"></i>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SmartCoop">
+          <i data-lucide="bird"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>SmartCoop</h2>
+          <p>IoT Monitoring</p>
+        </div>
+      </div>
+
+      <p class="menu-title">Menu Utama</p>
+
+      <ul class="menu">
+        <li><a href="profil.html"><i data-lucide="user" class="icon"></i><span>Profile</span></a></li>
+        <li><a href="user_management.html"><i data-lucide="users" class="icon"></i><span>User Management</span></a></li>
+        <li><a href="index.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a></li>
+        <li><a href="monitoring_sensor.html"><i data-lucide="thermometer" class="icon"></i><span>Monitoring Sensor</span></a></li>
+        <li><a href="riwayat_data.html"><i data-lucide="database" class="icon"></i><span>Riwayat Data</span></a></li>
+        <li><a href="kontrol_manual.html"><i data-lucide="sliders-horizontal" class="icon"></i><span>Kontrol Manual</span></a></li>
+        <li><a href="live_camera.html"><i data-lucide="video" class="icon"></i><span>Live Camera</span></a></li>
+        <li><a href="notification_center.html" class="active"><i data-lucide="bell" class="icon"></i><span>Notification Center</span></a></li>
+        <li><a href="fuzzy.html"><i data-lucide="settings" class="icon"></i><span>Pengaturan Fuzzy</span></a></li>
+        <li><a href="tentang.html"><i data-lucide="info" class="icon"></i><span>Tentang Sistem</span></a></li>
+      </ul>
+    </div>
+
+      <div class="sidebar-card clock-card">
+        <i data-lucide="clock" class="icon-sm"></i>
+        <span id="tanggalSekarang">-</span><br />
+        <span id="jamSekarang">-</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileSidebar()">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+
+        <div>
+          <h1>Notification Center</h1>
+          <p>Pusat notifikasi dan peringatan sistem SmartCoop.</p>
+        </div>
+      </div>
+
+        <div class="topbar-actions">
+
+          <!-- ADMIN DROPDOWN -->
+          <div class="admin-dropdown">
+
+            <button class="admin-card" onclick="toggleAdminMenu()">
+              <div class="admin-avatar">
+                <i data-lucide="user" class="icon"></i>
+              </div>
+
+              <div>
+                <div class="admin-name">Admin</div>
+                <div class="admin-role">Pengelola</div>
+              </div>
+
+              <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div class="admin-menu" id="adminMenu">
+
+              <a href="profil.html" class="admin-menu-item">
+                <i data-lucide="user-circle" class="icon-sm"></i>
+                Profil Saya
+              </a>
+
+              <a href="pengaturan.html" class="admin-menu-item">
+                <i data-lucide="settings" class="icon-sm"></i>
+                Pengaturan
+              </a>
+
+              <div class="menu-divider"></div>
+
+              <a href="login.html" class="admin-menu-item logout-item">
+                <i data-lucide="log-out" class="icon-sm"></i>
+                Logout
+              </a>
+
+            </div>
+
+          </div>
+
+        <script>
+          function toggleAdminMenu() {
+            document
+              .getElementById('adminMenu')
+              .classList.toggle('active');
+          }
+
+          window.addEventListener('click', function(e){
+
+            const adminDropdown =
+              document.querySelector('.admin-dropdown');
+
+            const adminMenu =
+              document.getElementById('adminMenu');
+
+            if(
+              adminDropdown &&
+              !adminDropdown.contains(e.target)
+            ){
+              adminMenu.classList.remove('active');
+            }
+
+          });
+        </script>
+
+        <div class="notif-wrapper">
+          <button class="notif-btn" type="button" onclick="toggleNotif()" aria-label="Buka notifikasi">
+            <i data-lucide="bell" class="icon-lg"></i>
+            <span class="notif-count">3</span>
+          </button>
+
+          <div class="notif-popup" id="notifPopup">
+            <div class="notif-header">
+              <h4>Notifikasi Sistem</h4>
+              <span>3 Baru</span>
+            </div>
+
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="triangle-alert" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Suhu Kandang Tinggi</h5>
+                  <p>Suhu mencapai 32°C pada kandang utama.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wheat" class="icon"></i>
+                </div>
+                <div>
+                  <h5>Stok Pakan Menurun</h5>
+                  <p>Stok pakan tersisa 65%.</p>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <i data-lucide="wifi" class="icon"></i>
+                </div>
+                <div>
+                  <h5>ESP32 Terhubung</h5>
+                  <p>Perangkat berhasil reconnect ke WiFi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-online">
+          <i data-lucide="wifi" class="icon-sm"></i>
+          ESP32 Online
+        </div>
+      </div>
+    </section>
+
+    <section class="notif-stat-grid">
+      <div class="notif-stat-card">
+        <div>
+          <h4>Total Notifikasi</h4>
+          <h2>24</h2>
+          <p>Hari ini</p>
+        </div>
+        <div class="notif-stat-icon blue">
+          <i data-lucide="bell" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="notif-stat-card">
+        <div>
+          <h4>Warning</h4>
+          <h2>7</h2>
+          <p>Perlu diperiksa</p>
+        </div>
+        <div class="notif-stat-icon orange">
+          <i data-lucide="triangle-alert" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="notif-stat-card">
+        <div>
+          <h4>Critical</h4>
+          <h2>2</h2>
+          <p>Prioritas tinggi</p>
+        </div>
+        <div class="notif-stat-icon red">
+          <i data-lucide="circle-alert" class="icon-lg"></i>
+        </div>
+      </div>
+
+      <div class="notif-stat-card">
+        <div>
+          <h4>Sistem Normal</h4>
+          <h2>15</h2>
+          <p>Status aman</p>
+        </div>
+        <div class="notif-stat-icon green">
+          <i data-lucide="check-circle" class="icon-lg"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="notification-layout">
+      <div class="notification-list-card">
+        <div class="notification-header">
+          <div>
+            <h2>Daftar Notifikasi</h2>
+            <p>Monitoring alert dari sensor, aktuator, dan perangkat IoT.</p>
+          </div>
+
+          <button class="mark-read-btn" onclick="markAllRead()">
+            <i data-lucide="check-check" class="icon-sm"></i>
+            Tandai Dibaca
+          </button>
+        </div>
+
+        <div class="notification-filter">
+          <button class="active" onclick="filterNotif(this)">Semua</button>
+          <button onclick="filterNotif(this)">Sensor</button>
+          <button onclick="filterNotif(this)">Aktuator</button>
+          <button onclick="filterNotif(this)">Kamera</button>
+          <button onclick="filterNotif(this)">Sistem</button>
+        </div>
+
+        <div class="notification-list">
+          <div class="notification-item critical unread" onclick="openNotifDetail('Suhu Kandang Terlalu Tinggi','Suhu kandang mencapai 34°C. Segera aktifkan kipas atau cek ventilasi kandang.','Critical','Baru saja')">
+            <div class="notification-icon red">
+              <i data-lucide="thermometer" class="icon"></i>
+            </div>
+
+            <div class="notification-content">
+              <div class="notification-title-row">
+                <h4>Suhu Kandang Terlalu Tinggi</h4>
+                <span class="priority-badge critical">Critical</span>
+              </div>
+              <p>Suhu mencapai 34°C. Sistem menyarankan kipas aktif.</p>
+              <small>Baru saja</small>
+            </div>
+
+            <span class="unread-dot"></span>
+          </div>
+
+          <div class="notification-item warning unread" onclick="openNotifDetail('Stok Pakan Menurun','Stok pakan tersisa 28%. Segera lakukan pengisian ulang agar jadwal pakan otomatis tetap berjalan.','Warning','5 menit lalu')">
+            <div class="notification-icon orange">
+              <i data-lucide="wheat" class="icon"></i>
+            </div>
+
+            <div class="notification-content">
+              <div class="notification-title-row">
+                <h4>Stok Pakan Menurun</h4>
+                <span class="priority-badge warning">Warning</span>
+              </div>
+              <p>Stok pakan tersisa 28% pada wadah utama.</p>
+              <small>5 menit lalu</small>
+            </div>
+
+            <span class="unread-dot"></span>
+          </div>
+
+          <div class="notification-item info" onclick="openNotifDetail('ESP32 Berhasil Reconnect','Perangkat ESP32 berhasil tersambung kembali ke jaringan WiFi.','Info','12 menit lalu')">
+            <div class="notification-icon blue">
+              <i data-lucide="wifi" class="icon"></i>
+            </div>
+
+            <div class="notification-content">
+              <div class="notification-title-row">
+                <h4>ESP32 Berhasil Reconnect</h4>
+                <span class="priority-badge info">Info</span>
+              </div>
+              <p>Perangkat kembali online setelah koneksi terputus.</p>
+              <small>12 menit lalu</small>
+            </div>
+          </div>
+
+          <div class="notification-item success" onclick="openNotifDetail('Pakan Otomatis Berhasil','Motor pakan aktif selama 12 detik dan pakan berhasil diberikan sesuai jadwal.','Success','30 menit lalu')">
+            <div class="notification-icon green">
+              <i data-lucide="check-circle" class="icon"></i>
+            </div>
+
+            <div class="notification-content">
+              <div class="notification-title-row">
+                <h4>Pakan Otomatis Berhasil</h4>
+                <span class="priority-badge success">Success</span>
+              </div>
+              <p>Motor pakan aktif selama 12 detik sesuai jadwal.</p>
+              <small>30 menit lalu</small>
+            </div>
+          </div>
+
+          <div class="notification-item warning" onclick="openNotifDetail('Kamera Sinyal Lemah','ESP32-CAM mengalami penurunan kualitas sinyal WiFi.','Warning','1 jam lalu')">
+            <div class="notification-icon purple">
+              <i data-lucide="camera" class="icon"></i>
+            </div>
+
+            <div class="notification-content">
+              <div class="notification-title-row">
+                <h4>Kamera Sinyal Lemah</h4>
+                <span class="priority-badge warning">Warning</span>
+              </div>
+              <p>Kualitas sinyal kamera turun menjadi 54%.</p>
+              <small>1 jam lalu</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notification-side-card">
+        <h3>Ringkasan Alert</h3>
+        <p>Status kondisi kandang saat ini.</p>
+
+        <div class="alert-summary">
+          <div class="alert-summary-item">
+            <span>Suhu</span>
+            <strong class="red-text">Tinggi</strong>
+          </div>
+
+          <div class="alert-summary-item">
+            <span>Kelembapan</span>
+            <strong class="green-text">Normal</strong>
+          </div>
+
+          <div class="alert-summary-item">
+            <span>Stok Pakan</span>
+            <strong class="orange-text">Menurun</strong>
+          </div>
+
+          <div class="alert-summary-item">
+            <span>ESP32</span>
+            <strong class="green-text">Online</strong>
+          </div>
+
+          <div class="alert-summary-item">
+            <span>Kamera</span>
+            <strong class="orange-text">Sinyal Lemah</strong>
+          </div>
+        </div>
+
+        <div class="recommendation-box">
+          <div class="recommendation-icon">
+            <i data-lucide="brain-circuit" class="icon"></i>
+          </div>
+
+          <h4>Rekomendasi Sistem</h4>
+          <p>Aktifkan kipas dan periksa stok pakan untuk menjaga kondisi anak ayam tetap optimal.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="notifDetailModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="notifModalTitle">Detail Notifikasi</h3>
+          <button type="button" onclick="closeModal('notifDetailModal')">
+            <i data-lucide="x" class="icon-sm"></i>
+          </button>
+        </div>
+
+        <div class="notif-detail-content">
+          <span id="notifModalPriority" class="priority-badge info">Info</span>
+          <p id="notifModalMessage"></p>
+          <small id="notifModalTime"></small>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal('notifDetailModal')">Tutup</button>
+          <button class="btn-save" onclick="closeModal('notifDetailModal')">Oke, Mengerti</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      sidebar.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-mini');
+
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        toggleIcon.setAttribute('data-lucide', 'panel-left-close');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+
+      if (sidebar) {
+        sidebar.classList.toggle('mobile-open');
+      }
+    }
+    function updateJamIndonesia() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const opsiJam = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      document.getElementById('tanggalSekarang').textContent =
+        sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+      document.getElementById('jamSekarang').textContent =
+        sekarang.toLocaleTimeString('id-ID', opsiJam);
+    }
+
+    function filterNotif(button) {
+      document.querySelectorAll('.notification-filter button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      button.classList.add('active');
+    }
+
+    function markAllRead() {
+      document.querySelectorAll('.notification-item').forEach(item => {
+        item.classList.remove('unread');
+      });
+
+      document.querySelectorAll('.unread-dot').forEach(dot => {
+        dot.style.display = 'none';
+      });
+
+      alert('Semua notifikasi sudah ditandai dibaca.');
+    }
+
+    function openNotifDetail(title, message, priority, time) {
+      document.getElementById('notifModalTitle').textContent = title;
+      document.getElementById('notifModalMessage').textContent = message;
+      document.getElementById('notifModalTime').textContent = time;
+
+      const badge = document.getElementById('notifModalPriority');
+      badge.textContent = priority;
+      badge.className = 'priority-badge ' + priority.toLowerCase();
+
+      openModal('notifDetailModal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    window.addEventListener('click', function(event) {
+      document.querySelectorAll('.modal-overlay').forEach(function(modal) {
+        if (event.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+
+    lucide.createIcons();
+    updateJamIndonesia();
+    setInterval(updateJamIndonesia, 1000);
+  </script>
+</body>
+</html>
